@@ -1,0 +1,30 @@
+name: Deploy to Dataverse
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: What to deploy
+        type: choice
+        default: deploy-all
+        options: [deploy-all, schema, ui, security, seed, seed-sample, plugins]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DATAVERSE_URL: ${{ secrets.DATAVERSE_URL }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check secrets
+        if: env.DATAVERSE_URL == ''
+        run: echo "::warning::Dataverse secrets are not set. See docs/SETUP.md."
+      - name: Deploy
+        if: env.DATAVERSE_URL != ''
+        run: node deploy/cli.js ${{ github.event.inputs.step }}

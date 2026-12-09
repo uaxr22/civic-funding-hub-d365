@@ -1,0 +1,37 @@
+name: Scheduled regulatory jobs
+
+on:
+  schedule:
+    - cron: '17 2 * * *'   # nightly, 02:17 UTC
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      DATAVERSE_URL: ${{ secrets.DATAVERSE_URL }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check secrets
+        if: env.DATAVERSE_URL == ''
+        run: echo "::warning::Dataverse secrets are not set, so the jobs were skipped. See docs/SETUP.md."
+      - name: Late return chasing
+        if: env.DATAVERSE_URL != ''
+        run: node deploy/cli.js late-returns
+      - name: Prepare publication batch
+        if: env.DATAVERSE_URL != ''
+        run: node deploy/cli.js publication-prepare
+      - name: Release approved batches and export the public register
+        if: env.DATAVERSE_URL != ''
+        run: node deploy/cli.js publication-release public-register.csv
+      - uses: actions/upload-artifact@v4
+        if: env.DATAVERSE_URL != ''
+        with:
+          name: public-register
+          path: public-register.csv

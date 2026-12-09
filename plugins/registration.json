@@ -1,0 +1,214 @@
+{
+  "assembly": {
+    "name": "Cfh.Plugins",
+    "version": "1.0.0.0",
+    "publicKeyToken": "ab71452ae09d3bd2",
+    "path": "dist/Cfh.Plugins.dll"
+  },
+  "types": [
+    "Cfh.Plugins.TransactionLockPlugin",
+    "Cfh.Plugins.DonationRelevancePlugin",
+    "Cfh.Plugins.DonationAggregationPlugin",
+    "Cfh.Plugins.PermissibilityCheckPlugin",
+    "Cfh.Plugins.ReturnPrePlugin",
+    "Cfh.Plugins.ReturnPostPlugin",
+    "Cfh.Plugins.SpendTotalPlugin",
+    "Cfh.Plugins.PermissibilityOverridePlugin",
+    "Cfh.Plugins.SanctionPlugin"
+  ],
+  "steps": [
+    {
+      "type": "Cfh.Plugins.TransactionLockPlugin",
+      "message": "Create",
+      "table": "cfr_donation",
+      "stage": 20,
+      "rank": 1
+    },
+    {
+      "type": "Cfh.Plugins.TransactionLockPlugin",
+      "message": "Update",
+      "table": "cfr_donation",
+      "stage": 20,
+      "rank": 1,
+      "preImage": true
+    },
+    {
+      "type": "Cfh.Plugins.TransactionLockPlugin",
+      "message": "Delete",
+      "table": "cfr_donation",
+      "stage": 20,
+      "rank": 1,
+      "preImage": true
+    },
+    {
+      "type": "Cfh.Plugins.TransactionLockPlugin",
+      "message": "Create",
+      "table": "cfr_loan",
+      "stage": 20,
+      "rank": 1
+    },
+    {
+      "type": "Cfh.Plugins.TransactionLockPlugin",
+      "message": "Update",
+      "table": "cfr_loan",
+      "stage": 20,
+      "rank": 1,
+      "preImage": true
+    },
+    {
+      "type": "Cfh.Plugins.TransactionLockPlugin",
+      "message": "Delete",
+      "table": "cfr_loan",
+      "stage": 20,
+      "rank": 1,
+      "preImage": true
+    },
+    {
+      "type": "Cfh.Plugins.TransactionLockPlugin",
+      "message": "Create",
+      "table": "cfr_spenditem",
+      "stage": 20,
+      "rank": 1
+    },
+    {
+      "type": "Cfh.Plugins.TransactionLockPlugin",
+      "message": "Update",
+      "table": "cfr_spenditem",
+      "stage": 20,
+      "rank": 1,
+      "preImage": true
+    },
+    {
+      "type": "Cfh.Plugins.TransactionLockPlugin",
+      "message": "Delete",
+      "table": "cfr_spenditem",
+      "stage": 20,
+      "rank": 1,
+      "preImage": true
+    },
+    {
+      "type": "Cfh.Plugins.DonationRelevancePlugin",
+      "message": "Create",
+      "table": "cfr_donation",
+      "stage": 20,
+      "rank": 2
+    },
+    {
+      "type": "Cfh.Plugins.DonationRelevancePlugin",
+      "message": "Update",
+      "table": "cfr_donation",
+      "stage": 20,
+      "rank": 2,
+      "preImage": true,
+      "filteringAttributes": "cfr_value,cfr_receiveddate"
+    },
+    {
+      "type": "Cfh.Plugins.DonationAggregationPlugin",
+      "message": "Create",
+      "table": "cfr_donation",
+      "stage": 40
+    },
+    {
+      "type": "Cfh.Plugins.DonationAggregationPlugin",
+      "message": "Update",
+      "table": "cfr_donation",
+      "stage": 40,
+      "preImage": true,
+      "filteringAttributes": "cfr_value,cfr_receiveddate,cfr_donorid,cfr_returnid"
+    },
+    {
+      "type": "Cfh.Plugins.DonationAggregationPlugin",
+      "message": "Delete",
+      "table": "cfr_donation",
+      "stage": 40,
+      "preImage": true
+    },
+    {
+      "type": "Cfh.Plugins.PermissibilityCheckPlugin",
+      "message": "Create",
+      "table": "cfr_donation",
+      "stage": 40,
+      "mode": 1
+    },
+    {
+      "type": "Cfh.Plugins.PermissibilityCheckPlugin",
+      "message": "Update",
+      "table": "cfr_donation",
+      "stage": 40,
+      "mode": 1,
+      "filteringAttributes": "cfr_donorid"
+    },
+    {
+      "type": "Cfh.Plugins.ReturnPrePlugin",
+      "message": "Create",
+      "table": "cfr_return",
+      "stage": 20
+    },
+    {
+      "type": "Cfh.Plugins.ReturnPrePlugin",
+      "message": "Update",
+      "table": "cfr_return",
+      "stage": 20,
+      "preImage": true
+    },
+    {
+      "type": "Cfh.Plugins.ReturnPostPlugin",
+      "message": "Update",
+      "table": "cfr_return",
+      "stage": 40,
+      "preImage": true,
+      "filteringAttributes": "cfr_returnstatus"
+    },
+    {
+      "type": "Cfh.Plugins.SpendTotalPlugin",
+      "message": "Create",
+      "table": "cfr_spenditem",
+      "stage": 40
+    },
+    {
+      "type": "Cfh.Plugins.SpendTotalPlugin",
+      "message": "Update",
+      "table": "cfr_spenditem",
+      "stage": 40,
+      "preImage": true,
+      "filteringAttributes": "cfr_amount,cfr_returnid"
+    },
+    {
+      "type": "Cfh.Plugins.SpendTotalPlugin",
+      "message": "Delete",
+      "table": "cfr_spenditem",
+      "stage": 40,
+      "preImage": true
+    },
+    {
+      "type": "Cfh.Plugins.PermissibilityOverridePlugin",
+      "message": "Update",
+      "table": "cfr_permissibilitycheck",
+      "stage": 20,
+      "preImage": true,
+      "filteringAttributes": "cfr_result"
+    },
+    {
+      "type": "Cfh.Plugins.PermissibilityOverridePlugin",
+      "message": "Update",
+      "table": "cfr_permissibilitycheck",
+      "stage": 40,
+      "preImage": true,
+      "filteringAttributes": "cfr_result"
+    },
+    {
+      "type": "Cfh.Plugins.SanctionPlugin",
+      "message": "Create",
+      "table": "cfr_sanction",
+      "stage": 20
+    },
+    {
+      "type": "Cfh.Plugins.SanctionPlugin",
+      "message": "Update",
+      "table": "cfr_sanction",
+      "stage": 20,
+      "preImage": true,
+      "filteringAttributes": "cfr_status,cfr_amount"
+    }
+  ]
+}

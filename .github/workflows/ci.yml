@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  engine:
+    name: Engine unit tests (Node)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+      - name: Schema is valid JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('schema/cfh-schema.json','utf8'))"
+
+  plugins:
+    name: Build and test plugins (.NET)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build plugin assembly (net462, signed)
+        run: dotnet build plugins/Cfh.Plugins/Cfh.Plugins.csproj -c Release
+      - name: Unit tests
+        run: dotnet test plugins/Cfh.Plugins.Tests/Cfh.Plugins.Tests.csproj -c Release --logger "trx;LogFileName=results.trx" --logger "console;verbosity=normal"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plugin-build
+          path: |
+            plugins/Cfh.Plugins/bin/Release/net462/Cfh.Plugins.dll
+            plugins/Cfh.Plugins.Tests/TestResults/*.trx
+      - name: Publish DLL to dist/ (main only)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p dist
+          cp plugins/Cfh.Plugins/bin/Release/net462/Cfh.Plugins.dll dist/Cfh.Plugins.dll
+          git add dist/Cfh.Plugins.dll
+          if git diff --cached --quiet; then
+            echo "Plugin assembly unchanged"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Build plugin assembly [skip ci]"
+            git push
+          fi
