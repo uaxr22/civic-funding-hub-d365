@@ -163,7 +163,8 @@
           OptionSet: { TrueOption: { Value: 1, Label: label('Yes') }, FalseOption: { Value: 0, Label: label('No') }, OptionSetType: 'Boolean' },
         });
       case 'choice':
-        return Object.assign(base, { '@odata.type': 'Microsoft.Dynamics.CRM.PicklistAttributeMetadata', 'GlobalOptionSet@odata.bind': `/GlobalOptionSetDefinitions(Name='${c.choice}')` });
+        // The bind must use the global choice's MetadataId; ensureColumns fills it in via resolveChoiceIds.
+        return Object.assign(base, { '@odata.type': 'Microsoft.Dynamics.CRM.PicklistAttributeMetadata', 'GlobalOptionSet@odata.bind': `/GlobalOptionSetDefinitions(${c.choiceId || '00000000-0000-0000-0000-000000000000'})` });
       default:
         throw new Error('Unsupported column type ' + c.type);
     }
@@ -242,13 +243,24 @@
     }
   }
 
+  const choiceIds = {};
+  async function choiceId(name) {
+    if (!choiceIds[name]) {
+      const m = await get(`GlobalOptionSetDefinitions(Name='${name}')?$select=MetadataId`);
+      if (!m) throw new Error('Global choice not found: ' + name);
+      choiceIds[name] = m.MetadataId;
+    }
+    return choiceIds[name];
+  }
+
   async function ensureColumns(schema) {
     const groups = schema.tables.map((t) => ({ table: t.name, columns: t.columns })).concat(schema.extensions);
     for (const g of groups) {
       const existing = await attributeTypes(g.table);
       for (const c of g.columns) {
         if (existing[c.name]) continue;
-        await post(`EntityDefinitions(LogicalName='${g.table}')/Attributes`, columnPayload(c), solutionHeader(schema));
+        const col = c.type === 'choice' ? Object.assign({}, c, { choiceId: await choiceId(c.choice) }) : c;
+        await post(`EntityDefinitions(LogicalName='${g.table}')/Attributes`, columnPayload(col), solutionHeader(schema));
         log(`column created: ${g.table}.${c.name}`);
       }
     }
