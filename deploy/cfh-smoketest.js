@@ -80,7 +80,11 @@
       p1 = await read('cfr_donation', bad, donationCols); p2 = await read('cfr_donation', unreg, donationCols); pAlan = await read('cfr_donation', small, donationCols);
       if (p1.cfr_permissibilityresult !== ov('cfr_permissibilityresult', 'Not Checked') && p2.cfr_permissibilityresult !== ov('cfr_permissibilityresult', 'Not Checked') && pAlan.cfr_permissibilityresult !== ov('cfr_permissibilityresult', 'Not Checked')) break;
     }
-    const caseForBad = await one('incident', `$select=title&$filter=_cfr_donationid_value eq ${bad}`);
+    let caseForBad = null;
+    for (let i = 0; i < 10 && !caseForBad; i++) {
+      caseForBad = await one('incident', `$select=title&$filter=_cfr_donationid_value eq ${bad}`);
+      if (!caseForBad) await sleep(2000);
+    }
     check('TC-302-1 dissolved company is impermissible, case opened', p1.cfr_permissibilityresult === ov('cfr_permissibilityresult', 'Impermissible') && !!caseForBad, caseForBad ? caseForBad.title : 'no case');
     check('BR-05 unregistered individual is impermissible', p2.cfr_permissibilityresult === ov('cfr_permissibilityresult', 'Impermissible'), 'result ' + p2.cfr_permissibilityresult);
     check('BR-05 registered individual is permissible', pAlan.cfr_permissibilityresult === ov('cfr_permissibilityresult', 'Permissible'), 'result ' + pAlan.cfr_permissibilityresult);
