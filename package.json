@@ -1,0 +1,10 @@
+{
+  "name": "civic-funding-hub-d365",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Campaign Finance Hub on Dynamics 365 / Dataverse (fictitious practice case study)",
+  "scripts": {
+    "test": "node --test tests/logic.test.js"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,296 @@
+{
+  "publisher": {
+    "uniquename": "cfr",
+    "friendlyname": "Civic Funding Regulator",
+    "prefix": "cfr",
+    "optionvalueprefix": 10450
+  },
+  "solution": {
+    "uniquename": "CampaignFinanceHub",
+    "friendlyname": "Campaign Finance Hub",
+    "version": "1.0.0.0",
+    "description": "Fictitious political finance regulation system (practice case study)."
+  },
+  "choices": [
+    {"name": "cfr_entitytype", "label": "Entity Type", "options": ["Registered Party", "Accounting Unit", "Non-party Campaigner", "Candidate", "Referendum Campaigner"]},
+    {"name": "cfr_registrationstatus", "label": "Registration Status", "options": ["Pending", "Registered", "Deregistered", "Rejected"]},
+    {"name": "cfr_officerrole", "label": "Officer Role", "options": ["Treasurer", "Leader", "Nominating Officer", "Agent", "Delegate"]},
+    {"name": "cfr_periodtype", "label": "Period Type", "options": ["Quarterly", "Weekly Election", "Annual", "Election Period"]},
+    {"name": "cfr_electiontype", "label": "Election Type", "options": ["General", "Local", "Mayoral", "Referendum", "By-election"]},
+    {"name": "cfr_returntype", "label": "Return Type", "options": ["Donation Report", "Loan Report", "Spending Return", "Annual Accounts"]},
+    {"name": "cfr_returnstatus", "label": "Return Status", "options": ["Draft", "Submitted", "Under Review", "Query Raised", "Accepted", "Accepted with Amendments", "Rejected", "Superseded"]},
+    {"name": "cfr_donortype", "label": "Donor Type", "options": ["Individual", "Company", "Registered Party", "Trade Union", "Building Society", "Limited Liability Partnership", "Friendly Society", "Unincorporated Association", "Other"]},
+    {"name": "cfr_permissibilityresult", "label": "Permissibility Result", "options": ["Not Checked", "Permissible", "Impermissible", "Needs Manual Review", "Overridden"]},
+    {"name": "cfr_donationnature", "label": "Donation Nature", "options": ["Cash", "Non-cash"]},
+    {"name": "cfr_loanstatus", "label": "Loan Status", "options": ["Active", "Repaid", "Written Off"]},
+    {"name": "cfr_spendcategory", "label": "Spend Category", "options": ["Advertising", "Unsolicited Material", "Transport", "Public Meetings", "Market Research", "Media", "Staff Costs", "Other"]},
+    {"name": "cfr_casecategory", "label": "Case Category", "options": ["Registration Application", "Return Review", "Late Submission", "Impermissible Donation", "Spending Over Limit", "Investigation", "Data Correction"]},
+    {"name": "cfr_sanctiontype", "label": "Sanction Type", "options": ["Fixed Monetary Penalty", "Variable Monetary Penalty", "Stop Notice", "Discretionary Requirement"]},
+    {"name": "cfr_sanctionstatus", "label": "Sanction Status", "options": ["Proposed", "Approved", "Issued", "Paid", "Appealed", "Withdrawn"]},
+    {"name": "cfr_publicationstatus", "label": "Publication Status", "options": ["Pending Approval", "Approved", "Published", "Rejected"]},
+    {"name": "cfr_registertype", "label": "Register Type", "options": ["Electoral Register", "Company Register"]},
+    {"name": "cfr_registerstatus", "label": "Register Status", "options": ["Active", "Dissolved", "Removed"]},
+    {"name": "cfr_checksource", "label": "Check Source", "options": ["Electoral Register", "Company Register", "Manual"]}
+  ],
+  "tables": [
+    {
+      "name": "cfr_officerappointment", "label": "Officer Appointment", "plural": "Officer Appointments", "ownership": "UserOwned",
+      "primary": {"name": "cfr_name", "label": "Appointment"},
+      "columns": [
+        {"name": "cfr_role", "type": "choice", "choice": "cfr_officerrole", "label": "Role", "required": true},
+        {"name": "cfr_startdate", "type": "date", "label": "Start Date"},
+        {"name": "cfr_enddate", "type": "date", "label": "End Date"},
+        {"name": "cfr_isactive", "type": "boolean", "label": "Active", "default": true}
+      ]
+    },
+    {
+      "name": "cfr_reportingperiod", "label": "Reporting Period", "plural": "Reporting Periods", "ownership": "OrganizationOwned",
+      "primary": {"name": "cfr_name", "label": "Period"},
+      "columns": [
+        {"name": "cfr_periodtype", "type": "choice", "choice": "cfr_periodtype", "label": "Period Type"},
+        {"name": "cfr_startdate", "type": "date", "label": "Start Date", "required": true},
+        {"name": "cfr_enddate", "type": "date", "label": "End Date", "required": true},
+        {"name": "cfr_duedate", "type": "date", "label": "Due Date"}
+      ]
+    },
+    {
+      "name": "cfr_election", "label": "Election", "plural": "Elections", "ownership": "OrganizationOwned",
+      "primary": {"name": "cfr_name", "label": "Election"},
+      "columns": [
+        {"name": "cfr_electiontype", "type": "choice", "choice": "cfr_electiontype", "label": "Election Type"},
+        {"name": "cfr_pollingdate", "type": "date", "label": "Polling Date", "required": true},
+        {"name": "cfr_regulatedperiodstart", "type": "date", "label": "Regulated Period Start"},
+        {"name": "cfr_spendinglimit", "type": "money", "label": "Spending Limit"}
+      ]
+    },
+    {
+      "name": "cfr_return", "label": "Return", "plural": "Returns", "ownership": "UserOwned",
+      "primary": {"name": "cfr_name", "label": "Return Reference", "autonumber": "RET-{SEQNUM:6}"},
+      "columns": [
+        {"name": "cfr_returntype", "type": "choice", "choice": "cfr_returntype", "label": "Return Type", "required": true},
+        {"name": "cfr_returnstatus", "type": "choice", "choice": "cfr_returnstatus", "label": "Return Status"},
+        {"name": "cfr_duedate", "type": "date", "label": "Due Date"},
+        {"name": "cfr_submitteddate", "type": "date", "label": "Submitted Date"},
+        {"name": "cfr_islate", "type": "boolean", "label": "Late"},
+        {"name": "cfr_nilreturn", "type": "boolean", "label": "Nil Return"},
+        {"name": "cfr_declarationaccepted", "type": "boolean", "label": "Declaration Accepted"},
+        {"name": "cfr_version", "type": "integer", "label": "Version", "min": 1, "max": 1000},
+        {"name": "cfr_totalspend", "type": "money", "label": "Total Spend"},
+        {"name": "cfr_limitwarning", "type": "boolean", "label": "Spending Limit Warning"},
+        {"name": "cfr_reminderstage", "type": "integer", "label": "Reminder Stage", "min": 0, "max": 10},
+        {"name": "cfr_lastreminderdate", "type": "date", "label": "Last Reminder Date"}
+      ]
+    },
+    {
+      "name": "cfr_donor", "label": "Donor", "plural": "Donors", "ownership": "UserOwned",
+      "primary": {"name": "cfr_name", "label": "Donor Name"},
+      "columns": [
+        {"name": "cfr_donortype", "type": "choice", "choice": "cfr_donortype", "label": "Donor Type", "required": true},
+        {"name": "cfr_companynumber", "type": "string", "label": "Company Number", "maxLength": 20},
+        {"name": "cfr_addressline", "type": "string", "label": "Address", "maxLength": 200},
+        {"name": "cfr_postcode", "type": "string", "label": "Postcode", "maxLength": 10},
+        {"name": "cfr_permissibilitystatus", "type": "choice", "choice": "cfr_permissibilityresult", "label": "Permissibility Status"}
+      ]
+    },
+    {
+      "name": "cfr_donation", "label": "Donation", "plural": "Donations", "ownership": "UserOwned",
+      "primary": {"name": "cfr_name", "label": "Donation Reference", "autonumber": "DON-{SEQNUM:6}"},
+      "columns": [
+        {"name": "cfr_value", "type": "money", "label": "Value", "required": true},
+        {"name": "cfr_receiveddate", "type": "date", "label": "Received Date", "required": true},
+        {"name": "cfr_accepteddate", "type": "date", "label": "Accepted Date"},
+        {"name": "cfr_nature", "type": "choice", "choice": "cfr_donationnature", "label": "Nature"},
+        {"name": "cfr_isrelevant", "type": "boolean", "label": "Relevant Donation"},
+        {"name": "cfr_isreportable", "type": "boolean", "label": "Reportable"},
+        {"name": "cfr_donoryeartotal", "type": "money", "label": "Donor Year Total"},
+        {"name": "cfr_permissibilityresult", "type": "choice", "choice": "cfr_permissibilityresult", "label": "Permissibility"},
+        {"name": "cfr_returnedtodonordate", "type": "date", "label": "Returned to Donor"},
+        {"name": "cfr_published", "type": "boolean", "label": "Published"}
+      ]
+    },
+    {
+      "name": "cfr_loan", "label": "Loan", "plural": "Loans", "ownership": "UserOwned",
+      "primary": {"name": "cfr_name", "label": "Loan Reference", "autonumber": "LOAN-{SEQNUM:6}"},
+      "columns": [
+        {"name": "cfr_amount", "type": "money", "label": "Amount", "required": true},
+        {"name": "cfr_interestrate", "type": "decimal", "label": "Interest Rate (%)", "min": 0, "max": 100},
+        {"name": "cfr_startdate", "type": "date", "label": "Start Date"},
+        {"name": "cfr_repaymentdate", "type": "date", "label": "Repayment Date"},
+        {"name": "cfr_loanstatus", "type": "choice", "choice": "cfr_loanstatus", "label": "Loan Status"},
+        {"name": "cfr_published", "type": "boolean", "label": "Published"}
+      ]
+    },
+    {
+      "name": "cfr_spenditem", "label": "Spend Item", "plural": "Spend Items", "ownership": "UserOwned",
+      "primary": {"name": "cfr_name", "label": "Spend Reference", "autonumber": "SPD-{SEQNUM:6}"},
+      "columns": [
+        {"name": "cfr_category", "type": "choice", "choice": "cfr_spendcategory", "label": "Category", "required": true},
+        {"name": "cfr_amount", "type": "money", "label": "Amount", "required": true},
+        {"name": "cfr_supplier", "type": "string", "label": "Supplier", "maxLength": 200},
+        {"name": "cfr_invoicereceived", "type": "boolean", "label": "Invoice Received"},
+        {"name": "cfr_paiddate", "type": "date", "label": "Paid Date"},
+        {"name": "cfr_constituency", "type": "string", "label": "Constituency", "maxLength": 100},
+        {"name": "cfr_published", "type": "boolean", "label": "Published"}
+      ]
+    },
+    {
+      "name": "cfr_permissibilitycheck", "label": "Permissibility Check", "plural": "Permissibility Checks", "ownership": "UserOwned",
+      "primary": {"name": "cfr_name", "label": "Check Reference", "autonumber": "CHK-{SEQNUM:6}"},
+      "columns": [
+        {"name": "cfr_checksource", "type": "choice", "choice": "cfr_checksource", "label": "Source"},
+        {"name": "cfr_result", "type": "choice", "choice": "cfr_permissibilityresult", "label": "Result"},
+        {"name": "cfr_checkeddate", "type": "date", "label": "Checked Date"},
+        {"name": "cfr_details", "type": "memo", "label": "Details"},
+        {"name": "cfr_overridereason", "type": "memo", "label": "Override Reason"}
+      ]
+    },
+    {
+      "name": "cfr_sanction", "label": "Sanction", "plural": "Sanctions", "ownership": "UserOwned",
+      "primary": {"name": "cfr_name", "label": "Sanction Reference", "autonumber": "SAN-{SEQNUM:6}"},
+      "columns": [
+        {"name": "cfr_sanctiontype", "type": "choice", "choice": "cfr_sanctiontype", "label": "Sanction Type", "required": true},
+        {"name": "cfr_amount", "type": "money", "label": "Amount"},
+        {"name": "cfr_status", "type": "choice", "choice": "cfr_sanctionstatus", "label": "Status"},
+        {"name": "cfr_issueddate", "type": "date", "label": "Issued Date"},
+        {"name": "cfr_paymentduedate", "type": "date", "label": "Payment Due Date"},
+        {"name": "cfr_appealreceived", "type": "boolean", "label": "Appeal Received"}
+      ]
+    },
+    {
+      "name": "cfr_publicationbatch", "label": "Publication Batch", "plural": "Publication Batches", "ownership": "UserOwned",
+      "primary": {"name": "cfr_name", "label": "Batch Reference", "autonumber": "PUB-{SEQNUM:6}"},
+      "columns": [
+        {"name": "cfr_batchdate", "type": "date", "label": "Batch Date"},
+        {"name": "cfr_status", "type": "choice", "choice": "cfr_publicationstatus", "label": "Status"},
+        {"name": "cfr_recordcount", "type": "integer", "label": "Record Count", "min": 0, "max": 1000000}
+      ]
+    },
+    {
+      "name": "cfr_publicationrecord", "label": "Publication Record", "plural": "Publication Records", "ownership": "OrganizationOwned",
+      "primary": {"name": "cfr_name", "label": "Record"},
+      "columns": [
+        {"name": "cfr_sourcetype", "type": "string", "label": "Source Type", "maxLength": 20},
+        {"name": "cfr_sourceid", "type": "string", "label": "Source ID", "maxLength": 40},
+        {"name": "cfr_entityname", "type": "string", "label": "Regulated Entity", "maxLength": 200},
+        {"name": "cfr_registrationnumber", "type": "string", "label": "Registration Number", "maxLength": 20},
+        {"name": "cfr_publisheddonorname", "type": "string", "label": "Donor or Supplier Name", "maxLength": 200},
+        {"name": "cfr_donortypelabel", "type": "string", "label": "Donor Type", "maxLength": 50},
+        {"name": "cfr_publishedpostcode", "type": "string", "label": "Published Postcode", "maxLength": 10},
+        {"name": "cfr_value", "type": "money", "label": "Value"},
+        {"name": "cfr_transactiondate", "type": "date", "label": "Transaction Date"},
+        {"name": "cfr_ispublic", "type": "boolean", "label": "Public"},
+        {"name": "cfr_withdrawn", "type": "boolean", "label": "Withdrawn"}
+      ]
+    },
+    {
+      "name": "cfr_ruleconfiguration", "label": "Rule Configuration", "plural": "Rule Configurations", "ownership": "OrganizationOwned",
+      "primary": {"name": "cfr_name", "label": "Rule Key"},
+      "columns": [
+        {"name": "cfr_value", "type": "decimal", "label": "Value", "min": 0, "max": 100000000},
+        {"name": "cfr_effectivefrom", "type": "date", "label": "Effective From", "required": true},
+        {"name": "cfr_effectiveto", "type": "date", "label": "Effective To"},
+        {"name": "cfr_description", "type": "memo", "label": "Description"}
+      ]
+    },
+    {
+      "name": "cfr_registerentry", "label": "Register Entry", "plural": "Register Entries", "ownership": "OrganizationOwned",
+      "description": "Mock electoral and company register used by the permissibility plugin.",
+      "primary": {"name": "cfr_name", "label": "Name"},
+      "columns": [
+        {"name": "cfr_registertype", "type": "choice", "choice": "cfr_registertype", "label": "Register", "required": true},
+        {"name": "cfr_postcode", "type": "string", "label": "Postcode", "maxLength": 10},
+        {"name": "cfr_companynumber", "type": "string", "label": "Company Number", "maxLength": 20},
+        {"name": "cfr_registerstatus", "type": "choice", "choice": "cfr_registerstatus", "label": "Status"}
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "table": "account",
+      "columns": [
+        {"name": "cfr_entitytype", "type": "choice", "choice": "cfr_entitytype", "label": "Entity Type"},
+        {"name": "cfr_registrationnumber", "type": "string", "label": "Registration Number", "maxLength": 20, "autonumber": "RE-{SEQNUM:6}"},
+        {"name": "cfr_registrationstatus", "type": "choice", "choice": "cfr_registrationstatus", "label": "Registration Status"},
+        {"name": "cfr_registereddate", "type": "date", "label": "Registered Date"}
+      ]
+    },
+    {
+      "table": "contact",
+      "columns": [
+        {"name": "cfr_electoralregisterverified", "type": "boolean", "label": "On Electoral Register"}
+      ]
+    },
+    {
+      "table": "incident",
+      "columns": [
+        {"name": "cfr_casecategory", "type": "choice", "choice": "cfr_casecategory", "label": "Case Category"},
+        {"name": "cfr_breachtype", "type": "string", "label": "Breach Type", "maxLength": 200},
+        {"name": "cfr_investigationnotes", "type": "memo", "label": "Investigation Notes", "secured": true}
+      ]
+    }
+  ],
+  "lookups": [
+    {"table": "cfr_officerappointment", "name": "cfr_entityid", "label": "Entity", "target": "account", "required": true},
+    {"table": "cfr_officerappointment", "name": "cfr_contactid", "label": "Officer", "target": "contact", "required": true},
+    {"table": "cfr_return", "name": "cfr_entityid", "label": "Entity", "target": "account", "required": true},
+    {"table": "cfr_return", "name": "cfr_reportingperiodid", "label": "Reporting Period", "target": "cfr_reportingperiod"},
+    {"table": "cfr_return", "name": "cfr_electionid", "label": "Election", "target": "cfr_election"},
+    {"table": "cfr_return", "name": "cfr_previousversionid", "label": "Previous Version", "target": "cfr_return"},
+    {"table": "cfr_donation", "name": "cfr_returnid", "label": "Return", "target": "cfr_return", "required": true},
+    {"table": "cfr_donation", "name": "cfr_donorid", "label": "Donor", "target": "cfr_donor", "required": true},
+    {"table": "cfr_loan", "name": "cfr_returnid", "label": "Return", "target": "cfr_return", "required": true},
+    {"table": "cfr_loan", "name": "cfr_lenderid", "label": "Lender", "target": "cfr_donor"},
+    {"table": "cfr_spenditem", "name": "cfr_returnid", "label": "Return", "target": "cfr_return", "required": true},
+    {"table": "cfr_permissibilitycheck", "name": "cfr_donationid", "label": "Donation", "target": "cfr_donation"},
+    {"table": "cfr_permissibilitycheck", "name": "cfr_overriddenbyid", "label": "Overridden By", "target": "systemuser"},
+    {"table": "cfr_sanction", "name": "cfr_caseid", "label": "Case", "target": "incident"},
+    {"table": "cfr_sanction", "name": "cfr_approvedbyid", "label": "Approved By", "target": "systemuser"},
+    {"table": "cfr_publicationbatch", "name": "cfr_approvedbyid", "label": "Approved By", "target": "systemuser"},
+    {"table": "cfr_publicationrecord", "name": "cfr_publicationbatchid", "label": "Publication Batch", "target": "cfr_publicationbatch"},
+    {"table": "incident", "name": "cfr_returnid", "label": "Return", "target": "cfr_return"},
+    {"table": "incident", "name": "cfr_donationid", "label": "Donation", "target": "cfr_donation"}
+  ],
+  "subgrids": [
+    {"table": "cfr_return", "related": "cfr_donation", "lookup": "cfr_returnid", "label": "Donations"},
+    {"table": "cfr_return", "related": "cfr_loan", "lookup": "cfr_returnid", "label": "Loans"},
+    {"table": "cfr_return", "related": "cfr_spenditem", "lookup": "cfr_returnid", "label": "Spend Items"},
+    {"table": "cfr_donation", "related": "cfr_permissibilitycheck", "lookup": "cfr_donationid", "label": "Permissibility Checks"},
+    {"table": "cfr_publicationbatch", "related": "cfr_publicationrecord", "lookup": "cfr_publicationbatchid", "label": "Records"}
+  ],
+  "customForms": [
+    {"table": "account", "name": "CFR Regulated Entity", "fields": ["name", "cfr_entitytype", "cfr_registrationnumber", "cfr_registrationstatus", "cfr_registereddate", "parentaccountid", "telephone1", "emailaddress1", "address1_line1", "address1_city", "address1_postalcode"]},
+    {"table": "incident", "name": "CFR Case", "fields": ["title", "customerid", "cfr_casecategory", "cfr_returnid", "cfr_donationid", "cfr_breachtype", "prioritycode", "description", "cfr_investigationnotes"]}
+  ],
+  "app": {
+    "uniquename": "cfr_CampaignFinanceHub",
+    "name": "Campaign Finance Hub",
+    "description": "Casework app for Civic Funding Regulator staff.",
+    "areas": [
+      {"id": "filing", "title": "Filing", "groups": [
+        {"id": "entities", "title": "Regulated entities", "tables": ["account", "contact", "cfr_officerappointment"]},
+        {"id": "returns", "title": "Returns", "tables": ["cfr_return", "cfr_donation", "cfr_donor", "cfr_loan", "cfr_spenditem"]}
+      ]},
+      {"id": "casework", "title": "Casework", "groups": [
+        {"id": "cases", "title": "Cases", "tables": ["incident", "cfr_permissibilitycheck", "cfr_sanction"]}
+      ]},
+      {"id": "publication", "title": "Publication", "groups": [
+        {"id": "publish", "title": "Publication", "tables": ["cfr_publicationbatch", "cfr_publicationrecord"]}
+      ]},
+      {"id": "config", "title": "Configuration", "groups": [
+        {"id": "reference", "title": "Reference data", "tables": ["cfr_reportingperiod", "cfr_election", "cfr_ruleconfiguration", "cfr_registerentry"]}
+      ]}
+    ]
+  },
+  "roles": [
+    {"name": "CFR Registration Officer", "tables": {"account": "edit", "contact": "edit", "cfr_officerappointment": "edit", "incident": "edit", "cfr_return": "read", "cfr_reportingperiod": "read", "cfr_election": "read", "cfr_ruleconfiguration": "read"}},
+    {"name": "CFR Case Officer", "tables": {"account": "read", "contact": "read", "cfr_officerappointment": "read", "cfr_return": "edit", "cfr_donation": "edit", "cfr_donor": "edit", "cfr_loan": "edit", "cfr_spenditem": "edit", "cfr_permissibilitycheck": "edit", "incident": "edit", "cfr_reportingperiod": "read", "cfr_election": "read", "cfr_ruleconfiguration": "read", "cfr_registerentry": "read"}},
+    {"name": "CFR Investigator", "tables": {"account": "read", "contact": "read", "cfr_officerappointment": "read", "cfr_return": "edit", "cfr_donation": "edit", "cfr_donor": "edit", "cfr_loan": "edit", "cfr_spenditem": "edit", "cfr_permissibilitycheck": "edit", "incident": "edit", "cfr_sanction": "edit", "cfr_reportingperiod": "read", "cfr_election": "read", "cfr_ruleconfiguration": "read", "cfr_registerentry": "read"}},
+    {"name": "CFR Team Manager", "tables": {"account": "full", "contact": "full", "cfr_officerappointment": "full", "cfr_return": "full", "cfr_donation": "full", "cfr_donor": "full", "cfr_loan": "full", "cfr_spenditem": "full", "cfr_permissibilitycheck": "full", "incident": "full", "cfr_sanction": "full", "cfr_publicationbatch": "read", "cfr_publicationrecord": "read", "cfr_reportingperiod": "read", "cfr_election": "read", "cfr_ruleconfiguration": "read", "cfr_registerentry": "read"}},
+    {"name": "CFR Publication Officer", "tables": {"account": "read", "cfr_return": "read", "cfr_donation": "read", "cfr_donor": "read", "cfr_loan": "read", "cfr_spenditem": "read", "cfr_publicationbatch": "full", "cfr_publicationrecord": "full"}},
+    {"name": "CFR Read Only", "tables": {"account": "read", "contact": "read", "cfr_officerappointment": "read", "cfr_return": "read", "cfr_donation": "read", "cfr_donor": "read", "cfr_loan": "read", "cfr_spenditem": "read", "cfr_permissibilitycheck": "read", "incident": "read", "cfr_sanction": "read", "cfr_publicationbatch": "read", "cfr_publicationrecord": "read", "cfr_reportingperiod": "read", "cfr_election": "read", "cfr_ruleconfiguration": "read", "cfr_registerentry": "read"}},
+    {"name": "CFR System Admin", "tables": {"cfr_reportingperiod": "full", "cfr_election": "full", "cfr_ruleconfiguration": "full", "cfr_registerentry": "full"}}
+  ],
+  "fieldSecurity": [
+    {"name": "CFR Investigation Notes", "fields": [{"table": "incident", "column": "cfr_investigationnotes"}]}
+  ]
+}
