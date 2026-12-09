@@ -427,8 +427,10 @@
     let mod = (await get(`appmodules?$select=appmoduleid&$filter=uniquename eq '${esc(app.uniquename)}'`)).value[0];
     let appId = mod ? mod.appmoduleid : null;
     if (!appId) {
-      appId = (await post('appmodules', { name: app.name, uniquename: app.uniquename, description: app.description, webresourceid: DEFAULT_APP_ICON }, solutionHeader(schema))).id;
+      appId = (await post('appmodules', { name: app.name, uniquename: app.uniquename, description: app.description, webresourceid: DEFAULT_APP_ICON, clienttype: 4 }, solutionHeader(schema))).id;
       log('app created');
+    } else {
+      await patch(`appmodules(${appId})`, { clienttype: 4 }); // 4 = Unified Interface
     }
     const tables = Array.from(new Set(app.areas.flatMap((a) => a.groups.flatMap((g) => g.tables))));
     const components = [{ '@odata.type': 'Microsoft.Dynamics.CRM.sitemap', sitemapid: sitemapId }];
