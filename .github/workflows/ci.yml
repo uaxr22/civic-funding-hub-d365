@@ -27,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
@@ -44,6 +46,9 @@ jobs:
       - name: Publish DLL to dist/ (main only)
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
+          if [ -f dist/Cfh.Plugins.dll ] && ! git diff --name-only HEAD~1 HEAD | grep -q '^plugins/'; then
+            echo "No plugin source changes in this push"; exit 0
+          fi
           mkdir -p dist
           cp plugins/Cfh.Plugins/bin/Release/net462/Cfh.Plugins.dll dist/Cfh.Plugins.dll
           git add dist/Cfh.Plugins.dll
