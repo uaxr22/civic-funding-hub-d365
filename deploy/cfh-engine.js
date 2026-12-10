@@ -365,7 +365,7 @@
       const m = await entityMeta(t.name);
       const view = (await get(`savedqueries?$select=savedqueryid,name&$filter=returnedtypecode eq '${t.name}' and querytype eq 0 and isdefault eq true`)).value[0];
       if (!view) continue;
-      const cols = [t.primary.name].concat(schema.lookups.filter((l) => l.table === t.name).slice(0, 2).map((l) => l.name), t.columns.slice(0, 5).map((c) => c.name));
+      const cols = t.viewColumns || [t.primary.name].concat(schema.lookups.filter((l) => l.table === t.name).slice(0, 2).map((l) => l.name), t.columns.slice(0, 5).map((c) => c.name));
       const layout = `<grid name="resultset" object="${m.ObjectTypeCode}" jump="${t.primary.name}" select="1" icon="1" preview="1"><row name="result" id="${m.PrimaryIdAttribute}">` +
         cols.map((c) => `<cell name="${c}" width="${c === t.primary.name ? 200 : 150}"/>`).join('') + '</row></grid>';
       const fetch = `<fetch version="1.0" mapping="logical"><entity name="${t.name}">` + cols.map((c) => `<attribute name="${c}"/>`).join('') +

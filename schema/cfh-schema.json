@@ -94,6 +94,7 @@
     },
     {
       "name": "cfr_donation", "label": "Donation", "plural": "Donations", "ownership": "UserOwned",
+      "viewColumns": ["cfr_name", "cfr_returnid", "cfr_donorid", "cfr_value", "cfr_receiveddate", "cfr_isrelevant", "cfr_isreportable", "cfr_donoryeartotal", "cfr_permissibilityresult"],
       "primary": {"name": "cfr_name", "label": "Donation Reference", "autonumber": "DON-{SEQNUM:6}"},
       "columns": [
         {"name": "cfr_value", "type": "money", "label": "Value", "required": true},
