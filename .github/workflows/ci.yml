@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# One run at a time per branch, so two runs never race to push the plugin DLL.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   engine:
     name: Engine unit tests (Node)
@@ -58,5 +63,6 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Build plugin assembly [skip ci]"
+            git pull --rebase origin main
             git push
           fi

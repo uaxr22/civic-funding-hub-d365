@@ -185,23 +185,23 @@ namespace Cfh.Plugins.Tests
         [Fact]
         public void Option_constants_match_schema()
         {
-            Assert.Equal(OptionValue("cfr_returnstatus", "Draft"), Opt.ReturnStatus.Draft);
-            Assert.Equal(OptionValue("cfr_returnstatus", "Submitted"), Opt.ReturnStatus.Submitted);
-            Assert.Equal(OptionValue("cfr_returnstatus", "Superseded"), Opt.ReturnStatus.Superseded);
-            Assert.Equal(OptionValue("cfr_returntype", "Spending Return"), Opt.ReturnType.SpendingReturn);
-            Assert.Equal(OptionValue("cfr_entitytype", "Accounting Unit"), Opt.EntityType.AccountingUnit);
-            Assert.Equal(OptionValue("cfr_donortype", "Individual"), Opt.DonorType.Individual);
-            Assert.Equal(OptionValue("cfr_donortype", "Company"), Opt.DonorType.Company);
-            Assert.Equal(OptionValue("cfr_donortype", "Trade Union"), Opt.DonorType.TradeUnion);
-            Assert.Equal(OptionValue("cfr_permissibilityresult", "Overridden"), Opt.Permissibility.Overridden);
-            Assert.Equal(OptionValue("cfr_permissibilityresult", "Needs Manual Review"), Opt.Permissibility.NeedsManualReview);
-            Assert.Equal(OptionValue("cfr_casecategory", "Return Review"), Opt.CaseCategory.ReturnReview);
-            Assert.Equal(OptionValue("cfr_casecategory", "Impermissible Donation"), Opt.CaseCategory.ImpermissibleDonation);
-            Assert.Equal(OptionValue("cfr_casecategory", "Spending Over Limit"), Opt.CaseCategory.SpendingOverLimit);
-            Assert.Equal(OptionValue("cfr_sanctionstatus", "Issued"), Opt.SanctionStatus.Issued);
-            Assert.Equal(OptionValue("cfr_registertype", "Company Register"), Opt.RegisterType.Company);
-            Assert.Equal(OptionValue("cfr_registerstatus", "Dissolved"), Opt.RegisterStatus.Dissolved);
-            Assert.Equal(OptionValue("cfr_checksource", "Manual"), Opt.CheckSource.Manual);
+            Assert.Equal(Opt.ReturnStatus.Draft, OptionValue("cfr_returnstatus", "Draft"));
+            Assert.Equal(Opt.ReturnStatus.Submitted, OptionValue("cfr_returnstatus", "Submitted"));
+            Assert.Equal(Opt.ReturnStatus.Superseded, OptionValue("cfr_returnstatus", "Superseded"));
+            Assert.Equal(Opt.ReturnType.SpendingReturn, OptionValue("cfr_returntype", "Spending Return"));
+            Assert.Equal(Opt.EntityType.AccountingUnit, OptionValue("cfr_entitytype", "Accounting Unit"));
+            Assert.Equal(Opt.DonorType.Individual, OptionValue("cfr_donortype", "Individual"));
+            Assert.Equal(Opt.DonorType.Company, OptionValue("cfr_donortype", "Company"));
+            Assert.Equal(Opt.DonorType.TradeUnion, OptionValue("cfr_donortype", "Trade Union"));
+            Assert.Equal(Opt.Permissibility.Overridden, OptionValue("cfr_permissibilityresult", "Overridden"));
+            Assert.Equal(Opt.Permissibility.NeedsManualReview, OptionValue("cfr_permissibilityresult", "Needs Manual Review"));
+            Assert.Equal(Opt.CaseCategory.ReturnReview, OptionValue("cfr_casecategory", "Return Review"));
+            Assert.Equal(Opt.CaseCategory.ImpermissibleDonation, OptionValue("cfr_casecategory", "Impermissible Donation"));
+            Assert.Equal(Opt.CaseCategory.SpendingOverLimit, OptionValue("cfr_casecategory", "Spending Over Limit"));
+            Assert.Equal(Opt.SanctionStatus.Issued, OptionValue("cfr_sanctionstatus", "Issued"));
+            Assert.Equal(Opt.RegisterType.Company, OptionValue("cfr_registertype", "Company Register"));
+            Assert.Equal(Opt.RegisterStatus.Dissolved, OptionValue("cfr_registerstatus", "Dissolved"));
+            Assert.Equal(Opt.CheckSource.Manual, OptionValue("cfr_checksource", "Manual"));
         }
 
         [Fact]
